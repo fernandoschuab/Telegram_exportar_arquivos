@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  telethon:
+    build: .
+    container_name: telethon_user_export
+    stdin_open: true
+    tty: true
+    volumes:
+      - /volume2/arquivos/Downloads/telegram_session:/app/session
+      - /volume2/arquivos/Downloads/telegram_output:/app/output
+      - /volume1/docker/telethon/export_zips.py:/app/export_zips.py
+    environment:
+      - API_ID=00000
+      - API_HASH="minha_API_Hash"
+      - BOT_USERNAME=@deezload2bot
+      - START_DATE=2025-12-06
+      - END_DATE=2025-12-23
